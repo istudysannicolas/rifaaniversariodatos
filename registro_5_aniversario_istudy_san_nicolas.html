@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Aniversario iStudy San Nicolás - Registro</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti para celebración -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        istudy: {
+                            turq: '#00B4D8',      // Turquesa principal vibrante
+                            turqDark: '#0096C7',  // Turquesa oscuro para hover
+                            turqLight: '#E0F7FA', // Turquesa muy claro para fondos
+                            grayDark: '#1F2937',  // Gris oscuro para textos
+                            grayMed: '#4B5563',   // Gris medio
+                            grayLight: '#F3F4F6'  // Gris claro de fondo
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-istudy-grayLight text-istudy-grayDark min-h-screen flex flex-col justify-between antialiased selection:bg-istudy-turq selection:text-white">
+
+    <!-- ENCABEZADO FIJO -->
+    <header class="w-full bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-istudy-turq to-istudy-turqDark flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                    5
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-istudy-grayDark">
+                        5 Aniversario <span class="text-istudy-turq">iStudy San Nicolás</span>
+                    </h1>
+                    <p class="text-xs text-istudy-grayMed font-medium">Celebrando 5 años formando el futuro</p>
+                </div>
+            </div>
+            
+            <!-- Botón de ayuda/configuración para conectar con Google Sheets -->
+            <button id="btnOpenConfig" type="button" class="text-xs font-semibold text-istudy-grayMed hover:text-istudy-turq bg-gray-100 hover:bg-istudy-turqLight px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
+                <i class="fa-solid fa-table"></i>
+                <span>Conectar Google Sheets</span>
+            </button>
+        </div>
+        <!-- Barra de progreso de la presentación -->
+        <div class="w-full bg-gray-200 h-1.5">
+            <div id="progressBar" class="bg-istudy-turq h-1.5 transition-all duration-500 ease-out" style="width: 16.6%;"></div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE LA PRESENTACIÓN INTERACTIVA -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-2xl bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden transition-all duration-300">
+            
+            <!-- FORMULARIO MULTI-PASO (SLIDES) -->
+            <form id="registrationForm" class="p-6 sm:p-10">
+                
+                <!-- SLIDE 0: BIENVENIDA -->
+                <div class="slide block" data-step="0">
+                    <div class="text-center space-y-6 py-4">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-istudy-turqLight text-istudy-turqDark font-semibold text-sm">
+                            <i class="fa-solid fa-sparkles"></i> ¡Estamos de fiesta!
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-istudy-grayDark leading-tight">
+                            Sé parte de nuestro <br><span class="text-istudy-turq">5to Aniversario</span>
+                        </h2>
+                        <p class="text-istudy-grayMed text-base sm:text-lg max-w-md mx-auto leading-relaxed">
+                            Queremos celebrar contigo cinco años de aprendizaje, logros y comunidad en <strong>iStudy San Nicolás</strong>. Regístrate en menos de un minuto para acceder a nuestra rifa.
+                        </p>
+                        <div class="pt-4">
+                            <button type="button" onclick="nextSlide()" class="w-full sm:w-auto px-8 py-4 bg-istudy-turq hover:bg-istudy-turqDark text-white font-bold rounded-2xl shadow-lg shadow-istudy-turq/30 transition-all transform hover:-translate-y-0.5 text-lg flex items-center justify-center gap-3 mx-auto">
+                                <span>Comenzar Registro</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 1: NOMBRE COMPLETO -->
+                <div class="slide hidden" data-step="1">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-istudy-turq">
+                            <span>Paso 1 de 5</span>
+                            <span>Tus Datos</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-istudy-grayDark">
+                            ¿Cuál es tu nombre completo?
+                        </h2>
+                        <p class="text-sm text-istudy-grayMed">
+                            Así podremos personalizar tu pase y bienvenida al evento.
+                        </p>
+                        <div>
+                            <label for="nombre" class="sr-only">Nombre completo</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                                <input type="text" id="nombre" name="nombre" placeholder="Ej. Sofía Hernández López" 
+                                    class="w-full pl-11 pr-4 py-4 bg-gray-50 border-2 border-gray-200 rounded-2xl text-lg text-istudy-grayDark focus:outline-none focus:border-istudy-turq focus:bg-white transition-colors"
+                                    onkeypress="handleEnter(event, 1)">
+                            </div>
+                            <p id="error-1" class="text-red-500 text-sm mt-2 hidden font-medium">
+                                <i class="fa-solid fa-circle-exclamation mr-1"></i> Por favor ingresa tu nombre completo.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 gap-3">
+                            <button type="button" onclick="prevSlide()" class="px-5 py-3.5 text-istudy-grayMed hover:text-istudy-grayDark font-semibold rounded-xl hover:bg-gray-100 transition-colors">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Atrás
+                            </button>
+                            <button type="button" onclick="validateAndNext(1)" class="px-7 py-3.5 bg-istudy-turq hover:bg-istudy-turqDark text-white font-bold rounded-xl shadow-md transition-all flex items-center gap-2">
+                                <span>Siguiente</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: RELACIÓN CON ISTUDY (ALUMNO, EXALUMNO, PROSPECTO) -->
+                <div class="slide hidden" data-step="2">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-istudy-turq">
+                            <span>Paso 2 de 5</span>
+                            <span>Tu Perfil</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-istudy-grayDark">
+                            ¿Cuál es tu relación con iStudy?
+                        </h2>
+                        <p class="text-sm text-istudy-grayMed">
+                            Selecciona la opción que mejor te describa actualmente.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="perfilOptions">
+                            <!-- Opción Alumno -->
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="perfil" value="Alumno" class="peer sr-only" onchange="clearError(2)">
+                                <div class="p-5 rounded-2xl border-2 border-gray-200 bg-gray-50 peer-checked:border-istudy-turq peer-checked:bg-istudy-turqLight/50 hover:border-istudy-turq/50 transition-all text-center h-full flex flex-col items-center justify-center gap-2">
+                                    <div class="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-istudy-turq text-xl group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-graduation-cap"></i>
+                                    </div>
+                                    <span class="font-bold text-istudy-grayDark">Alumno</span>
+                                    <span class="text-xs text-istudy-grayMed">Estudio actualmente aquí</span>
+                                </div>
+                            </label>
+
+                            <!-- Opción Exalumno -->
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="perfil" value="Exalumno" class="peer sr-only" onchange="clearError(2)">
+                                <div class="p-5 rounded-2xl border-2 border-gray-200 bg-gray-50 peer-checked:border-istudy-turq peer-checked:bg-istudy-turqLight/50 hover:border-istudy-turq/50 transition-all text-center h-full flex flex-col items-center justify-center gap-2">
+                                    <div class="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-istudy-turq text-xl group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-award"></i>
+                                    </div>
+                                    <span class="font-bold text-istudy-grayDark">Exalumno</span>
+                                    <span class="text-xs text-istudy-grayMed">Fui parte de iStudy</span>
+                                </div>
+                            </label>
+
+                            <!-- Opción Prospecto -->
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="perfil" value="Prospecto" class="peer sr-only" onchange="clearError(2)">
+                                <div class="p-5 rounded-2xl border-2 border-gray-200 bg-gray-50 peer-checked:border-istudy-turq peer-checked:bg-istudy-turqLight/50 hover:border-istudy-turq/50 transition-all text-center h-full flex flex-col items-center justify-center gap-2">
+                                    <div class="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center text-istudy-turq text-xl group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-compass"></i>
+                                    </div>
+                                    <span class="font-bold text-istudy-grayDark">Prospecto</span>
+                                    <span class="text-xs text-istudy-grayMed">Quiero conocer más</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <p id="error-2" class="text-red-500 text-sm mt-2 hidden font-medium">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i> Selecciona una opción para continuar.
+                        </p>
+
+                        <div class="flex items-center justify-between pt-4 gap-3">
+                            <button type="button" onclick="prevSlide()" class="px-5 py-3.5 text-istudy-grayMed hover:text-istudy-grayDark font-semibold rounded-xl hover:bg-gray-100 transition-colors">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Atrás
+                            </button>
+                            <button type="button" onclick="validateAndNext(2)" class="px-7 py-3.5 bg-istudy-turq hover:bg-istudy-turqDark text-white font-bold rounded-xl shadow-md transition-all flex items-center gap-2">
+                                <span>Siguiente</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: CURSO DE INTERÉS -->
+                <div class="slide hidden" data-step="3">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-istudy-turq">
+                            <span>Paso 3 de 5</span>
+                            <span>Oferta Académica</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-istudy-grayDark">
+                            ¿Qué curso te interesa?
+                        </h2>
+                        <p class="text-sm text-istudy-grayMed">
+                            Elige el programa del cual te gustaría recibir información o promociones de aniversario.
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <label for="curso" class="sr-only">Curso de interés</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-istudy-turq">
+                                    <i class="fa-solid fa-book-open"></i>
+                                </div>
+                                <select id="curso" name="curso" onchange="clearError(3)"
+                                    class="w-full pl-11 pr-10 py-4 bg-gray-50 border-2 border-gray-200 rounded-2xl text-base sm:text-lg text-istudy-grayDark focus:outline-none focus:border-istudy-turq focus:bg-white transition-colors appearance-none cursor-pointer">
+                                    <option value="" disabled selected>Selecciona un curso...</option>
+                                    <option value="Inglés general adultos">Inglés general adultos</option>
+                                    <option value="Inglés general adolescentes">Inglés general adolescentes</option>
+                                    <option value="Inglés general niños">Inglés general niños</option>
+                                    <option value="Inglés con propósitos específicos">Inglés con propósitos específicos</option>
+                                    <option value="Francés">Francés</option>
+                                    <option value="Curso en el extranjero">Curso en el extranjero</option>
+                                    <option value="No aplica">No aplica</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-gray-400">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                            </div>
+
+                            <p id="error-3" class="text-red-500 text-sm mt-2 hidden font-medium">
+                                <i class="fa-solid fa-circle-exclamation mr-1"></i> Por favor selecciona un curso de interés.
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-4 gap-3">
+                            <button type="button" onclick="prevSlide()" class="px-5 py-3.5 text-istudy-grayMed hover:text-istudy-grayDark font-semibold rounded-xl hover:bg-gray-100 transition-colors">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Atrás
+                            </button>
+                            <button type="button" onclick="validateAndNext(3)" class="px-7 py-3.5 bg-istudy-turq hover:bg-istudy-turqDark text-white font-bold rounded-xl shadow-md transition-all flex items-center gap-2">
+                                <span>Siguiente</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: MODALIDAD / HORARIO PREFERIDO (PARA BASE DE DATOS) -->
+                <div class="slide hidden" data-step="4">
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-istudy-turq">
+                            <span>Paso 4 de 5</span>
+                            <span>Preferencia de Estudio</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-istudy-grayDark">
+                            ¿Qué modalidad u horario prefieres?
+                        </h2>
+                        <p class="text-sm text-istudy-grayMed">
+                            Esto nos ayuda a enviarte opciones y promociones adaptadas a tu rutina.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="preferencia" value="Presencial (Entre semana)" class="peer sr-only" onchange="clearError(4)">
+                                <div class="p-4 rounded-2xl border-2 border-gray-200 bg-gray-50 peer-checked:border-istudy-turq peer-checked:bg-istudy-turqLight/50 hover:border-istudy-turq/50 transition-all flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-istudy-turq shrink-0">
+                                        <i class="fa-solid fa-school"></i>
+                                    </div>
+                                    <div>
+                                        <span class="font-bold text-istudy-grayDark block text-sm">Presencial Entre Semana</span>
+                                        <span class="text-xs text-istudy-grayMed">Lunes a viernes</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="preferencia" value="Sabatino" class="peer sr-only" onchange="clearError(4)">
+                                <div class="p-4 rounded-2xl border-2 border-gray-200 bg-gray-50 peer-checked:border-istudy-turq peer-checked:bg-istudy-turqLight/50 hover:border-istudy-turq/50 transition-all flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-istudy-turq shrink-0">
+                                        <i class="fa-solid fa-calendar-day"></i>
+                                    </div>
+                                    <div>
+                                        <span class="font-bold text-istudy-grayDark block text-sm">Sabatino</span>
+                                        <span class="text-xs text-istudy-grayMed">Clases los sábados</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="preferencia" value="En línea / Online" class="peer sr-only" onchange="clearError(4)">
+                                <div class="p-4 rounded-2xl border-2 border-gray-200 bg-gray-50 peer-checked:border-istudy-turq peer-checked:bg-istudy-turqLight/50 hover:border-istudy-turq/50 transition-all flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-istudy-turq shrink-0">
+                                        <i class="fa-solid fa-laptop"></i>
+                                    </div>
+                                    <div>
+                                        <span class="font-bold text-istudy-grayDark block text-sm">En línea / Online</span>
+                                        <span class="text-xs text-istudy-grayMed">Desde cualquier lugar</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer group">
+                                <input type="radio" name="preferencia" value="Solo participo en la rifa" class="peer sr-only" onchange="clearError(4)">
+                                <div class="p-4 rounded-2xl border-2 border-gray-200 bg-gray-50 peer-checked:border-istudy-turq peer-checked:bg-istudy-turqLight/50 hover:border-istudy-turq/50 transition-all flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-istudy-turq shrink-0">
+                                        <i class="fa-solid fa-ticket"></i>
+                                    </div>
+                                    <div>
+                                        <span class="font-bold text-istudy-grayDark block text-sm">Solo participo en la rifa</span>
+                                        <span class="text-xs text-istudy-grayMed">Por el momento</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <p id="error-4" class="text-red-500 text-sm mt-2 hidden font-medium">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i> Por favor selecciona una opción.
+                        </p>
+
+                        <div class="flex items-center justify-between pt-4 gap-3">
+                            <button type="button" onclick="prevSlide()" class="px-5 py-3.5 text-istudy-grayMed hover:text-istudy-grayDark font-semibold rounded-xl hover:bg-gray-100 transition-colors">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Atrás
+                            </button>
+                            <button type="button" onclick="validateAndNext(4)" class="px-7 py-3.5 bg-istudy-turq hover:bg-istudy-turqDark text-white font-bold rounded-xl shadow-md transition-all flex items-center gap-2">
+                                <span>Siguiente</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: DATOS DE CONTACTO (TELÉFONO Y CORREO) Y CONFIRMACIÓN -->
+                <div class="slide hidden" data-step="5">
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-istudy-turq">
+                            <span>Paso 5 de 5</span>
+                            <span>Contacto</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-istudy-grayDark">
+                            ¿Dónde te contactamos?
+                        </h2>
+                        <p class="text-sm text-istudy-grayMed">
+                            Déjanos tu WhatsApp y correo electrónico para notificarte si ganas en la rifa y enviarte beneficios.
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <label for="telefono" class="sr-only">Teléfono / WhatsApp</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                                        <i class="fa-brands fa-whatsapp text-lg text-istudy-turq"></i>
+                                    </div>
+                                    <input type="tel" id="telefono" name="telefono" placeholder="WhatsApp / Teléfono (10 dígitos)" maxlength="15"
+                                        class="w-full pl-11 pr-4 py-3.5 bg-gray-50 border-2 border-gray-200 rounded-2xl text-base sm:text-lg text-istudy-grayDark focus:outline-none focus:border-istudy-turq focus:bg-white transition-colors"
+                                        onkeypress="handleEnter(event, 5)">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="correo" class="sr-only">Correo electrónico</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                                        <i class="fa-solid fa-envelope text-istudy-turq"></i>
+                                    </div>
+                                    <input type="email" id="correo" name="correo" placeholder="Correo electrónico (Ej. nombre@correo.com)"
+                                        class="w-full pl-11 pr-4 py-3.5 bg-gray-50 border-2 border-gray-200 rounded-2xl text-base sm:text-lg text-istudy-grayDark focus:outline-none focus:border-istudy-turq focus:bg-white transition-colors"
+                                        onkeypress="handleEnter(event, 5)">
+                                </div>
+                            </div>
+
+                            <p id="error-5" class="text-red-500 text-sm mt-1 hidden font-medium">
+                                <i class="fa-solid fa-circle-exclamation mr-1"></i> <span id="error-5-text">Verifica tu teléfono (10 dígitos) y correo electrónico.</span>
+                            </p>
+                        </div>
+
+                        <!-- Resumen rápido antes de enviar -->
+                        <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 text-sm space-y-1">
+                            <p class="font-bold text-istudy-grayDark mb-1.5"><i class="fa-solid fa-clipboard-check text-istudy-turq mr-1"></i> Resumen de tu registro:</p>
+                            <p class="text-istudy-grayMed"><strong>Nombre:</strong> <span id="resumenNombre" class="text-istudy-grayDark">-</span></p>
+                            <p class="text-istudy-grayMed"><strong>Perfil:</strong> <span id="resumenPerfil" class="text-istudy-grayDark">-</span></p>
+                            <p class="text-istudy-grayMed"><strong>Curso:</strong> <span id="resumenCurso" class="text-istudy-grayDark">-</span></p>
+                            <p class="text-istudy-grayMed"><strong>Modalidad:</strong> <span id="resumenPreferencia" class="text-istudy-grayDark">-</span></p>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2 gap-3">
+                            <button type="button" onclick="prevSlide()" class="px-5 py-3.5 text-istudy-grayMed hover:text-istudy-grayDark font-semibold rounded-xl hover:bg-gray-100 transition-colors">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Atrás
+                            </button>
+                            <button type="button" id="btnSubmit" onclick="submitForm()" class="px-8 py-3.5 bg-istudy-turq hover:bg-istudy-turqDark text-white font-bold rounded-xl shadow-lg shadow-istudy-turq/30 transition-all flex items-center gap-2">
+                                <span id="btnSubmitText">Completar Registro</span>
+                                <i id="btnSubmitIcon" class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6: PANTALLA DE ÉXITO -->
+                <div class="slide hidden" data-step="6">
+                    <div class="text-center space-y-6 py-4">
+                        <div class="w-20 h-20 rounded-full bg-istudy-turqLight text-istudy-turq flex items-center justify-center text-4xl mx-auto shadow-inner">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h2 class="text-3xl font-extrabold text-istudy-grayDark">
+                                ¡Registro Exitoso!
+                            </h2>
+                            <p class="text-istudy-grayMed text-base max-w-md mx-auto">
+                                Gracias <strong id="finalNombre" class="text-istudy-grayDark"></strong>, tus datos han sido guardados para participar en la rifa del <strong>5 Aniversario de iStudy San Nicolás</strong>.
+                            </p>
+                        </div>
+
+                        <div id="syncStatusBadge" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-50 text-green-700 border border-green-200 text-xs font-semibold">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span id="syncStatusText">Sincronizado con Google Sheets</span>
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="button" onclick="resetPresentation()" class="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-istudy-grayDark font-semibold rounded-xl transition-colors text-sm">
+                                <i class="fa-solid fa-rotate-right mr-1"></i> Registrar a otra persona
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="w-full text-center py-4 text-xs text-istudy-grayMed">
+        <p>© 2026 iStudy San Nicolás • 5to Aniversario</p>
+    </footer>
+
+    <!-- MODAL DE CONFIGURACIÓN DE GOOGLE SHEETS -->
+    <div id="configModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto space-y-5">
+            <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-green-100 text-green-600 flex items-center justify-center">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-istudy-grayDark">Conexión con Google Sheets</h3>
+                </div>
+                <button id="btnCloseConfig" class="text-gray-400 hover:text-gray-600 p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm text-istudy-grayMed">
+                <p>Para enviar los registros directamente a tu hoja de cálculo de Google, pega aquí la URL de tu <strong>Google Apps Script Web App</strong>:</p>
+                
+                <div>
+                    <label for="scriptUrlInput" class="block font-semibold text-istudy-grayDark mb-1">URL del Script (Web App):</label>
+                    <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" 
+                        class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-istudy-grayDark focus:outline-none focus:border-istudy-turq">
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-istudy-grayDark text-xs uppercase">Instrucciones rápidas:</span>
+                        <button type="button" onclick="copyAppsScript()" class="text-xs bg-istudy-turq text-white px-2.5 py-1 rounded-lg hover:bg-istudy-turqDark transition-colors">
+                            <i class="fa-regular fa-copy mr-1"></i> Copiar Código Script
+                        </button>
+                    </div>
+                    <ol class="list-decimal list-inside text-xs space-y-1 text-gray-600">
+                        <li>Abre tu Google Sheet y ve a <strong>Extensiones &gt; Apps Script</strong>.</li>
+                        <li>Borra el código actual y pega el código copiado.</li>
+                        <li>Haz clic en <strong>Implementar &gt; Nueva implementación</strong>.</li>
+                        <li>Selecciona tipo: <strong>Aplicación web</strong>, Ejecutar como: <strong>Yo</strong>, Quién tiene acceso: <strong>Cualquier persona</strong>.</li>
+                        <li>Copia la URL generada y pégala arriba.</li>
+                    </ol>
+                    <textarea id="appsScriptCode" readonly class="w-full h-24 p-2 text-[11px] font-mono bg-gray-900 text-gray-100 rounded-lg mt-2 focus:outline-none">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Fecha", "Nombre", "Perfil", "Curso de Interes", "Modalidad", "Telefono", "Correo"]);
+  }
+  sheet.appendRow([new Date(), data.nombre, data.perfil, data.curso, data.preferencia, data.telefono, data.correo]);
+  return ContentService.createTextOutput(JSON.stringify({"result":"success"})).setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-gray-100">
+                <button type="button" id="btnCancelConfig" class="px-4 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-100 rounded-xl">Cancelar</button>
+                <button type="button" id="btnSaveConfig" class="px-5 py-2 text-sm font-bold bg-istudy-turq hover:bg-istudy-turqDark text-white rounded-xl shadow-sm">Guardar Conexión</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-istudy-grayDark text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-istudy-turq"></i>
+        <span id="toastMessage">Mensaje</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // CONFIGURACIÓN Y ESTADO DE LA PRESENTACIÓN
+        // ==========================================
+        
+        // URL de Google Apps Script vinculada directamente:
+        const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxR6evUxEapy5YIIz-jtQk9B38nFc9mxwiReP3JZnO3nY14aEkpEckvS3QUp25LlZh6w/exec"; 
+
+        let currentStep = 0;
+        const totalSteps = 6;
+        let googleScriptUrl = localStorage.getItem('istudy_sheets_url') || DEFAULT_GOOGLE_SCRIPT_URL;
+
+        // Elementos del DOM
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const configModal = document.getElementById('configModal');
+        const scriptUrlInput = document.getElementById('scriptUrlInput');
+
+        // Inicialización
+        window.onload = () => {
+            updateProgress();
+            scriptUrlInput.value = googleScriptUrl;
+        };
+
+        // ==========================================
+        // NAVEGACIÓN ENTRE DIAPOSITIVAS (SLIDES)
+        // ==========================================
+        function showSlide(step) {
+            slides.forEach((slide, index) => {
+                if (index === step) {
+                    slide.classList.remove('hidden');
+                    slide.classList.add('block');
+                    // Enfocar automáticamente el input si existe
+                    const input = slide.querySelector('input[type="text"], input[type="tel"], select');
+                    if (input) setTimeout(() => input.focus(), 100);
+                } else {
+                    slide.classList.add('hidden');
+                    slide.classList.remove('block');
+                }
+            });
+            currentStep = step;
+            updateProgress();
+            
+            // Actualizar resumen en el paso 5
+            if (step === 5) {
+                updateSummary();
+            }
+        }
+
+        function nextSlide() {
+            if (currentStep < totalSteps) {
+                showSlide(currentStep + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentStep > 0) {
+                showSlide(currentStep - 1);
+            }
+        }
+
+        function updateProgress() {
+            const percentage = ((currentStep + 1) / (totalSteps + 1)) * 100;
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        // Permitir avanzar con la tecla Enter
+        function handleEnter(event, step) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                if (step === 5) {
+                    submitForm();
+                } else {
+                    validateAndNext(step);
+                }
+            }
+        }
+
+        // ==========================================
+        // VALIDACIÓN DE CAMPOS
+        // ==========================================
+        function clearError(step) {
+            const errorEl = document.getElementById(`error-${step}`);
+            if (errorEl) errorEl.classList.add('hidden');
+        }
+
+        function showError(step) {
+            const errorEl = document.getElementById(`error-${step}`);
+            if (errorEl) errorEl.classList.remove('hidden');
+        }
+
+        function getSelectedCurso() {
+            return document.getElementById('curso').value;
+        }
+
+        function validateAndNext(step) {
+            clearError(step);
+
+            if (step === 1) {
+                const nombre = document.getElementById('nombre').value.trim();
+                if (nombre.length < 3) {
+                    showError(1);
+                    return;
+                }
+            } else if (step === 2) {
+                const perfil = document.querySelector('input[name="perfil"]:checked');
+                if (!perfil) {
+                    showError(2);
+                    return;
+                }
+            } else if (step === 3) {
+                const curso = getSelectedCurso();
+                if (!curso) {
+                    showError(3);
+                    return;
+                }
+            } else if (step === 4) {
+                const preferencia = document.querySelector('input[name="preferencia"]:checked');
+                if (!preferencia) {
+                    showError(4);
+                    return;
+                }
+            }
+
+            nextSlide();
+        }
+
+        function updateSummary() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const perfil = document.querySelector('input[name="perfil"]:checked')?.value || '-';
+            const curso = getSelectedCurso() || '-';
+            const preferencia = document.querySelector('input[name="preferencia"]:checked')?.value || '-';
+
+            document.getElementById('resumenNombre').textContent = nombre;
+            document.getElementById('resumenPerfil').textContent = perfil;
+            document.getElementById('resumenCurso').textContent = curso;
+            document.getElementById('resumenPreferencia').textContent = preferencia;
+        }
+
+        // ==========================================
+        // ENVÍO DE DATOS A GOOGLE SHEETS
+        // ==========================================
+        async function submitForm() {
+            clearError(5);
+            const telefono = document.getElementById('telefono').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const soloNumeros = telefono.replace(/\D/g, '');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (soloNumeros.length < 10) {
+                document.getElementById('error-5-text').textContent = 'Ingresa un número telefónico válido (al menos 10 dígitos).';
+                showError(5);
+                return;
+            }
+
+            if (!emailRegex.test(correo)) {
+                document.getElementById('error-5-text').textContent = 'Por favor ingresa un correo electrónico válido.';
+                showError(5);
+                return;
+            }
+
+            const formData = {
+                nombre: document.getElementById('nombre').value.trim(),
+                perfil: document.querySelector('input[name="perfil"]:checked').value,
+                curso: getSelectedCurso(),
+                preferencia: document.querySelector('input[name="preferencia"]:checked').value,
+                telefono: telefono,
+                correo: correo
+            };
+
+            // UI de carga
+            const btnSubmit = document.getElementById('btnSubmit');
+            const btnText = document.getElementById('btnSubmitText');
+            const btnIcon = document.getElementById('btnSubmitIcon');
+            
+            btnSubmit.disabled = true;
+            btnText.textContent = 'Enviando...';
+            btnIcon.className = 'fa-solid fa-spinner fa-spin';
+
+            try {
+                if (googleScriptUrl) {
+                    // Envío real a Google Apps Script (modo no-cors para evitar bloqueo CORS de Google)
+                    await fetch(googleScriptUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    document.getElementById('syncStatusBadge').className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-green-50 text-green-700 border border-green-200 text-xs font-semibold';
+                    document.getElementById('syncStatusText').textContent = 'Enviado a Google Sheets correctamente';
+                } else {
+                    // Simulación si aún no configuran la URL de Google Sheets
+                    await new Promise(resolve => setTimeout(resolve, 800));
+                    document.getElementById('syncStatusBadge').className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold';
+                    document.getElementById('syncStatusText').textContent = 'Modo vista previa (Falta vincular URL de Google Sheets)';
+                }
+
+                // Mostrar pantalla final
+                document.getElementById('finalNombre').textContent = formData.nombre;
+                showSlide(6);
+                triggerConfetti();
+
+            } catch (error) {
+                console.error('Error al enviar:', error);
+                showToast('Hubo un problema de conexión. Intenta de nuevo.');
+            } finally {
+                btnSubmit.disabled = false;
+                btnText.textContent = 'Completar Registro';
+                btnIcon.className = 'fa-solid fa-paper-plane';
+            }
+        }
+
+        function resetPresentation() {
+            document.getElementById('registrationForm').reset();
+            showSlide(0);
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#00B4D8', '#0096C7', '#9CA3AF', '#FFFFFF']
+                });
+            }
+        }
+
+        // ==========================================
+        // MODAL DE CONFIGURACIÓN GOOGLE SHEETS
+        // ==========================================
+        document.getElementById('btnOpenConfig').addEventListener('click', () => {
+            scriptUrlInput.value = googleScriptUrl;
+            configModal.classList.remove('hidden');
+        });
+
+        const closeModal = () => configModal.classList.add('hidden');
+        document.getElementById('btnCloseConfig').addEventListener('click', closeModal);
+        document.getElementById('btnCancelConfig').addEventListener('click', closeModal);
+
+        document.getElementById('btnSaveConfig').addEventListener('click', () => {
+            const url = scriptUrlInput.value.trim();
+            googleScriptUrl = url;
+            localStorage.setItem('istudy_sheets_url', url);
+            closeModal();
+            showToast(url ? 'Conexión con Google Sheets guardada' : 'URL eliminada (Modo prueba)');
+        });
+
+        function copyAppsScript() {
+            const textarea = document.getElementById('appsScriptCode');
+            textarea.select();
+            document.execCommand('copy');
+            showToast('Código de Google Apps Script copiado al portapapeles');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
